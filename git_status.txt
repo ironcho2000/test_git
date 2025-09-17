@@ -1,0 +1,109 @@
+##############################
+##step00: 還未建立此檔案(git_status.txt)
+$ git status
+On branch master
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+
+###############################
+##step01: 建立此檔案後(git_status.txt)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        git_status.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+###############################
+##step02: 將git_status.txt加入索引後 : git add 檔名
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git add git_status.txt
+
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   git_status.txt
+
+###############################
+##stpe03: 將step02內容寫入存檔後		
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   git_status.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git_status.txt
+		
+###############################
+##stpe04: 將第一次下commit後			
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git commit -m "第一次下commit"
+[master (root-commit) 18f33d0] 第一次下commit
+ 1 file changed, 23 insertions(+)
+ create mode 100644 git_status.txt
+
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git_status.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+###############################
+##stpe05: 因上一步仍有檔案modified訊息，故再寫完此行存檔後再將下commit:(下列結果後續貼上)			
+$ git commit -m "第二次下commit"
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git_status.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git_status.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git commit -m "第二次下commit"^C
+
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git add git_status.txt
+
+USER@B460M MINGW64 ~/Desktop/git_file (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   git_status.txt
+
+
+
+
+
